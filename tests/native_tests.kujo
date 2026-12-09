@@ -82,3 +82,12 @@ test "Z.ai HTTP errors keep code and redacted JSON" {
     assert_equal(response["data"]["code"],1302)
     assert_equal(response["message"],"[REDACTED] rate limited")
 }
+
+test "native chat returns structured failure for a malformed transport reply" {
+    client := create_client({"api_key":"fixture-key","transport":func(url,options) {
+        return {"_status":200,"_body":"{}"}
+    }})
+    reply := chat(client,{})
+    assert_false(reply["ok"])
+    assert_equal(reply["message"],"Z.ai transport must return a Result.")
+}

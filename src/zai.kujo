@@ -105,6 +105,7 @@ func chat_impl(client, options) {
         "method":"POST","timeout":timeout,"redirects":"none","max_response_bytes":BODY_LIMIT,
         "_headers":headers,"_body":to_json(payload),
     })
+    if type(response) != "result" { return {"ok":false,"message":"Z.ai transport must return a Result."} }
     match response {
         case Err(error): { return {"ok":false,"message":redact(to_string(error),key)} }
         case Ok(wire): { return decode_response(wire,streaming,key) }
