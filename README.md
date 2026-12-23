@@ -1,6 +1,6 @@
 # Z.ai / GLM Provider for Kujo
 
-[![Version](https://img.shields.io/badge/version-0.1.1-black)](https://github.com/kujolang/zai/releases/tag/v0.1.1)
+[![Version](https://img.shields.io/badge/version-0.2.0-black)](https://github.com/kujolang/zai/releases/tag/v0.2.0)
 [![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-black)](https://github.com/kujolang/kujo)
 
@@ -9,10 +9,12 @@ provider-owned reasoning, tools, and vision request fields.
 
 ## Install
 
-The current source requires Kujo 1.4.0 or later. The tagged v0.1.1 release supports Kujo 1.0.2.
+Verified offline with Kujo 1.11.0 and Kennel 1.2.1. The package pins AI SDK v1.1.0.
+
+The current source requires Kujo 1.4.0 or later.
 
 ```bash
-kujo run /path/to/kennel/kennel.kujo -- add github:kujolang/zai@v0.1.1 --alias zai
+kujo run /path/to/kennel/kennel.kujo -- add github:kujolang/zai@v0.2.0 --alias zai
 kujo run /path/to/kennel/kennel.kujo -- install
 ```
 
